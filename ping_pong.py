@@ -56,11 +56,51 @@ class Ball(GameSprite):
 
 finish = False
 run = True
+lose1 = font.render('P1 LOSE!', True, (180, 0, 0))
+lose2 = font.render('P2 LOSE!', True, (180, 0, 0))
 
+p1 = Player(player1, 0, 250, 80, 50, 5) 
+p2 = Player(player2, 700, 250, 80, 50, 5)
+ball = Ball(ball, 350, 250, 80, 50, 5)
 
 while run:   
     if not finish:
         win.blit(background,(0,0))
+        
+       #движение мяча
+        p1.update()
+        p2.update()  
+        ball.rect.x += speed_x
+        ball.rect.y += speed_y
+       
+        ball.update() 
 
+        if sprite.collide_rect(p1, ball) or sprite.collide_rect(p2, ball):
+           speed_x *= -1
+           speed_y *= 1
+      
+       #отталкивание
+        if ball.rect.y > 450 or ball.rect.y < 0:
+           speed_y *= -1
+
+
+       #п1 проигрыш
+        if ball.rect.x < 0:
+           finish = True
+           window.blit(lose1, (200, 200))
+           game_over = True
+
+
+       #п2 проигрыш
+        if ball.rect.x > win_width:
+           finish = True
+           window.blit(lose2, (200, 200))
+           game_over = True
+
+
+        p1.reset()
+        p2.reset()
+        ball.reset()
+    
     clock.tick(60)
     time.delay(50)
